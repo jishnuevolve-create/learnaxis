@@ -48,7 +48,7 @@ function ProgramFinder({ delay }) {
       </button>
       <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4 text-sm text-white/70">
         <span>{courses.length} professional programs</span>
-        <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-white hover:text-accent-200">
+        <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="-my-2.5 inline-flex min-h-[44px] items-center gap-1.5 font-medium text-white hover:text-accent-200">
           <WhatsAppIcon className="h-4 w-4" /> Ask us
         </a>
       </div>
@@ -66,25 +66,29 @@ export default function Hero({ startDelay = 0 }) {
       <div className="relative isolate flex min-h-[calc(100svh-20px)] overflow-hidden rounded-[28px] bg-brand-950 sm:min-h-[calc(100svh-32px)] sm:rounded-[40px]">
         {/* Background photo with slow zoom + parallax */}
         <div ref={imageRef} className="absolute inset-0 -z-20">
-          <img
-            src="images/hero-training.webp"
-            alt="Healthcare trainees in white coats gathered around a patient during practical training"
-            width="1800"
-            height="1100"
-            fetchpriority="high"
-            className="kenburns h-full w-full object-cover object-[50%_35%]"
-          />
+          {/* Portrait crop for phones, wide crop for larger screens */}
+          <picture>
+            <source media="(max-width: 767px)" srcSet="images/hero-training-mobile.webp" />
+            <img
+              src="images/hero-training.webp"
+              alt="Healthcare trainees in white coats gathered around a patient during practical training"
+              width="1800"
+              height="1100"
+              fetchpriority="high"
+              className="kenburns h-full w-full object-cover object-[50%_35%]"
+            />
+          </picture>
         </div>
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-950 via-brand-950/55 to-brand-950/10" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950/80 via-brand-950/20 to-transparent" />
 
-        <div className="container-x flex flex-col justify-end pb-8 pt-32 sm:pb-10 lg:pb-12">
+        <div className="container-x flex flex-col justify-end pb-6 pt-28 sm:pb-10 sm:pt-32 lg:pb-12">
           <div className="grid items-end gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:gap-16">
             <div>
               <p className="kicker kicker-light rise" style={d(100)}>
                 Professional Healthcare Training
               </p>
-              <h1 id="hero-title" className="display-xl mt-6 text-[3.1rem] text-white sm:text-[4.6rem] lg:text-[6.2rem]">
+              <h1 id="hero-title" className="display-xl mt-5 text-[2.55rem] text-white min-[400px]:text-[2.9rem] sm:mt-6 sm:text-[4.6rem] lg:text-[6.2rem]">
                 <span className="line-mask">
                   <span style={d(150)}>Build your future</span>
                 </span>

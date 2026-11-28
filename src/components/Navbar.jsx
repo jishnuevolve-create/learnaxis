@@ -22,7 +22,13 @@ export default function Navbar() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 40);
-      if (Math.abs(y - last) > 6) {
+      // Stay out of the way while the full-screen course showcase is pinned.
+      const pinned = document.getElementById('courses')?.getBoundingClientRect();
+      const inShowcase = pinned && pinned.top <= 0 && pinned.bottom >= window.innerHeight;
+      if (inShowcase) {
+        setHidden(true);
+        last = y;
+      } else if (Math.abs(y - last) > 6) {
         setHidden(y > last && y > 500);
         last = y;
       }

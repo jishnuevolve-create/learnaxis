@@ -29,7 +29,7 @@ export default function WhyChooseUs() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid auto-rows-[minmax(240px,auto)] gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-5">
+        <div className="mt-14 grid auto-rows-[minmax(200px,auto)] sm:auto-rows-[minmax(240px,auto)] gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-5">
           {/* A: large photo tile */}
           <Reveal variant="zoom" className="group relative min-h-[420px] overflow-hidden rounded-[28px] sm:col-span-2 lg:row-span-2">
             <div className="absolute inset-0">

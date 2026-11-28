@@ -93,7 +93,7 @@ export default function CareerSection() {
                 onFocus={() => setActive(i)}
                 onBlur={() => setActive(-1)}
               >
-                <span className="w-8 font-display text-sm font-medium text-accent-600">{String(i + 1).padStart(2, '0')}</span>
+                <span className="hidden w-8 font-display text-sm font-medium text-accent-600 sm:inline">{String(i + 1).padStart(2, '0')}</span>
                 <img
                   src={c.image}
                   alt={c.imageAlt}

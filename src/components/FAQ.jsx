@@ -62,7 +62,7 @@ export default function FAQ() {
             href={buildWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 font-semibold text-brand-700 underline-offset-4 hover:underline"
+            className="mt-6 inline-flex min-h-[44px] items-center gap-2 font-semibold text-brand-700 underline-offset-4 hover:underline"
           >
             <WhatsAppIcon className="h-5 w-5 text-whatsapp-dark" /> Ask us on WhatsApp
           </a>

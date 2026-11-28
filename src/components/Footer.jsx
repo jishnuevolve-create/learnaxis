@@ -146,7 +146,7 @@ export default function Footer() {
         <div className="border-t border-white/10">
           <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-center text-sm text-white/50 sm:flex-row sm:text-left">
             <p>© {siteConfig.copyrightYear} {siteConfig.name}. All Rights Reserved.</p>
-            <a href="#home" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+            <a href="#home" className="inline-flex min-h-[44px] items-center gap-1.5 px-2 transition-colors hover:text-white">
               Back to top <ArrowUp className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>

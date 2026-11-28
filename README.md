@@ -134,9 +134,9 @@ Asset paths are relative (`base: './'` in `vite.config.js`), so the site also wo
 
 ## 7b. GitHub Pages (preview hosting)
 
-The workflow in  builds the site and publishes it to GitHub Pages on every push to . One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is then served at .
+The workflow in `.github/workflows/deploy-pages.yml` builds the site and publishes it to GitHub Pages on every push to `main`. One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is then served at `https://<user>.github.io/<repo>/`.
 
-GitHub Pages only serves static files, so  does not run there. While the site is hosted on Pages, set  to  or  in . On Hostinger the PHP handler works as described above.
+GitHub Pages only serves static files, so `enquiry.php` does not run there. While the site is hosted on Pages, set `enquiryForm.provider` to `'web3forms'` or `'formspree'` in `src/config/siteConfig.js`. On Hostinger the PHP handler works as described above.
 
 ## 8. Before going live
 

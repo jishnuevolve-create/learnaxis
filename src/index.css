@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Lenis smooth-scroll base rules */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* clip (not hidden) keeps position: sticky working */
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-paper font-sans text-[16px] text-ink antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-[-0.03em] text-ink;
+  }
+  section[id] {
+    scroll-margin-top: 96px;
+  }
+  ::selection {
+    @apply bg-accent-200 text-ink;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent-500 ring-offset-2 ring-offset-white;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10;
+  }
+  .section-y {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+  /* Small label: dot + uppercase text */
+  .kicker {
+    @apply inline-flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-soft;
+  }
+  .kicker::before {
+    content: '';
+    @apply h-1.5 w-1.5 rounded-full bg-accent-500;
+  }
+  .kicker-light { @apply text-white/70; }
+  .display-xl {
+    @apply font-display font-medium leading-[0.95] tracking-[-0.045em];
+  }
+  .section-title {
+    @apply font-display text-[2.4rem] font-medium leading-[1.02] tracking-[-0.04em] sm:text-[3.2rem] lg:text-[4rem];
+  }
+  /* Italic serif accent word inside headings */
+  .accent-serif {
+    @apply font-serif font-normal italic tracking-[-0.01em];
+  }
+  .section-lead {
+    @apply mt-6 text-[17px] leading-relaxed text-ink-soft;
+  }
+  .glass {
+    @apply border border-white/20 bg-white/10 backdrop-blur-xl;
+  }
+  .field {
+    @apply block w-full rounded-xl border border-line bg-white px-4 py-3.5 text-[15px] text-ink placeholder:text-ink-soft/60 transition focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-100;
+  }
+  .field-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-100;
+  }
+}
+
+/* ── Reveal-on-scroll variants ─────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity 1s cubic-bezier(.2,.7,.2,1),
+    transform 1s cubic-bezier(.2,.7,.2,1),
+    clip-path 1.2s cubic-bezier(.65,0,.35,1);
+}
+.reveal[data-reveal='up']    { transform: translateY(40px); }
+.reveal[data-reveal='left']  { transform: translateX(-32px); }
+.reveal[data-reveal='right'] { transform: translateX(32px); }
+.reveal[data-reveal='zoom']  { transform: scale(0.94); }
+/* The clip goes on the child so the observed element itself stays detectable. */
+.reveal[data-reveal='clip'] { opacity: 1; }
+.reveal[data-reveal='clip'] > * {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.2s cubic-bezier(.65,0,.35,1);
+  transition-delay: inherit;
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+.reveal[data-reveal='clip'].is-visible > * { clip-path: inset(0 0 0 0); }
+
+/* Masked line/word rise (hero headline, big titles) */
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.line-mask > span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: line-up 1.1s cubic-bezier(.2,.75,.15,1) forwards;
+}
+@keyframes line-up { to { transform: none; } }
+
+.rise {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: rise 1s cubic-bezier(.2,.7,.2,1) forwards;
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* Slow cinematic zoom for the hero image */
+.kenburns { animation: kenburns 18s ease-out forwards; }
+@keyframes kenburns { from { transform: scale(1.14); } to { transform: scale(1.02); } }
+
+/* Infinite ticker */
+.marquee-track { animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.spin-slow { animation: spin 24s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Highlight a course card after jumping to it */
+.flash { animation: flash 2.2s ease-out; }
+@keyframes flash {
+  0%, 35% { box-shadow: 0 0 0 4px rgba(232, 118, 58, 0.95); }
+  100% { box-shadow: 0 0 0 0 rgba(232, 118, 58, 0); }
+}
+
+/* Intro curtain */
+.intro { animation: intro-out 0.9s cubic-bezier(.76,0,.24,1) 0.75s forwards; }
+@keyframes intro-out { to { transform: translateY(-100%); } }
+.intro-mark { animation: intro-mark 0.75s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes intro-mark { from { opacity: 0; transform: scale(.6) rotate(-90deg); } to { opacity: 1; transform: none; } }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .rise, .reveal > * { opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important; }
+  .line-mask > span { transform: none !important; animation: none !important; }
+  .marquee-track, .spin-slow, .kenburns, .flash { animation: none !important; }
+  .intro { display: none; }
+}

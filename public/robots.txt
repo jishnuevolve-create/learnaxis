@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /enquiry.php
+
+# Replace example.com with your live domain
+Sitemap: https://www.example.com/sitemap.xml

@@ -132,6 +132,12 @@ The build inlines its CSS and JavaScript into `dist/index.html` (via `scripts/in
 
 Asset paths are relative (`base: './'` in `vite.config.js`), so the site also works from a sub-folder.
 
+## 7b. GitHub Pages (preview hosting)
+
+The workflow in  builds the site and publishes it to GitHub Pages on every push to . One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is then served at .
+
+GitHub Pages only serves static files, so  does not run there. While the site is hosted on Pages, set  to  or  in . On Hostinger the PHP handler works as described above.
+
 ## 8. Before going live
 
 - [ ] All `[placeholders]` in `siteConfig.js`, `enquiry.php` and `index.html` replaced
